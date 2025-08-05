@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body
+        {
+            background-color: yellowgreen;
+        }
+    </style>
+</head>
+<body>
+    <center>
+        <h1>Lord Krishna's Life</h1>
+        <h2>The heart of Braj Bhoomi</h2>
+        <a href="/addDestination">Add New Destination</a>
+        <hr/>        
+        <table border="1">
+            <tr><th>Destination Id</th><th>Destination Name</th>
+            <th>Edit</th><th>Delete</th></tr>
+            {%for cat in cats%}
+            <tr>
+                <td>{{cat[0]}}</td>
+                <td>{{cat[1]}}</td>
+                <td><a href="/editDestination/{{cat[0]}}"><button>Edit</button></a></td>
+                <td><a href="/deleteDestination/{{cat[0]}}"><button>Delete</button></a></td>
+
+            </tr>
+            {%endfor%}
+        </table>
+        </form>
+    </center>
+</body>
+</html>

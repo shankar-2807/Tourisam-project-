@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body
+        {
+            background-color: yellowgreen;
+        }
+    </style>
+</head>
+<body>
+    <center>
+        <h1>Show All Places</h1>
+        <a href="/addPlace">Add New Place</a>
+        <hr/>        
+        <table border="1">
+            <tr><th>Place Id</th><th>Place Name</th><th>Price</th><th>Description</th><th>Image</th><th>pid</th>
+            </tr>
+            {%for Place in places%}
+            <tr>
+                <td>{{Place[0]}}</td>
+                <td>{{Place[1]}}</td>
+                <td>{{Place[2]}}</td>
+                <td>{{Place[3]}}</td>
+                <td><img src="{{url_for('static',filename=place[4])}}" 
+                    style="height: 100px;width: 100px"/></td>
+                <td>{{Place[5]}}</td>
+                
+
+            </tr>
+            {%endfor%}
+        </table>
+        </form>
+    </center>
+</body>
+</html>

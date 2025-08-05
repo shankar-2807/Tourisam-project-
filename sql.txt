@@ -1,0 +1,14 @@
+create database Brajtour;
+
+use Brajtour;
+
+create table Destination(did int primary key auto_increment,dname varchar(20));
+
+create table Place(place_id int primary key auto_increment,place_name varchar(20),price float,description varchar(100),image_url varchar(50),pid int);
+
+alter table Place add foreign key(pid) references Destination(did);
+
+select c.place_id,c.place_name,c.price,c.description,c.image_url,cat.dname from Place c inner join destination cat on c.pid = cat.did;
+
+create view cake_cat_vw as ( select c.place_id,c.place_name,c.price,c.description,c.image_url,cat.dname from Place c inner join destination cat on c.pid = cat.did);
+
